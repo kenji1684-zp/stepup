@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ステップアップコープとくしま｜支援メニュー 改修イメージ v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange:      #e8712a;
+  --orange-dk:   #c45a18;
+  --orange-lt:   #fff5ee;
+  --orange-mid:  #f5a86a;
+  --blue:        #4a6fa5;
+  --blue-lt:     #eef3fb;
+  --green:       #2d8a5e;
+  --green-lt:    #edf7f2;
+  --navy:        #1a2a4a;
+  --navy-lt:     #eef0f5;
+  --text:        #2c2c2c;
+  --text-mid:    #555;
+  --text-lt:     #888;
+  --border:      #e2dbd4;
+  --bg:          #faf8f6;
+  --white:       #ffffff;
+  --sh:          0 3px 16px rgba(0,0,0,0.07);
+  --sh-lg:       0 6px 32px rgba(0,0,0,0.11);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:1.8;color:var(--text);background:var(--bg);}
+a{text-decoration:none;color:inherit;}
+
+/* ── Mock Banner ── */
+.mock-banner{background:var(--navy);color:#fff;text-align:center;padding:9px;font-size:11px;font-weight:700;letter-spacing:2px;}
+
+/* ── Header ── */
+.site-header{background:var(--white);border-bottom:1px solid var(--border);padding:0 40px;display:flex;align-items:stretch;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 2px 10px rgba(0,0,0,0.06);}
+.header-logo{display:flex;align-items:center;gap:12px;padding:14px 0;}
+.logo-badge{width:36px;height:36px;background:var(--orange);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:15px;}
+.logo-text{font-size:15px;font-weight:700;color:var(--text);}
+.logo-text small{display:block;font-size:11px;font-weight:400;color:var(--text-lt);}
+.header-nav{display:flex;align-items:stretch;gap:0;}
+.header-nav a{display:flex;align-items:center;padding:0 18px;font-size:12.5px;color:var(--text-mid);font-weight:500;border-bottom:3px solid transparent;transition:.18s;}
+.header-nav a:hover,.header-nav a.current{color:var(--orange);border-bottom-color:var(--orange);}
+.header-tel{display:flex;align-items:center;padding:0 0 0 20px;font-size:13px;font-weight:700;color:var(--orange);gap:6px;border-left:1px solid var(--border);margin-left:8px;}
+
+/* ── VIEW SWITCHER（ページ切り替え擬似タブ） ── */
+.view-switcher{max-width:960px;margin:28px auto 0;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap;}
+.view-btn{padding:8px 18px;border-radius:6px;border:2px solid var(--border);background:var(--white);font-size:12px;font-weight:700;cursor:pointer;color:var(--text-mid);transition:.15s;}
+.view-btn.active,.view-btn:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-lt);}
+.view-label{font-size:11px;color:var(--text-lt);display:flex;align-items:center;padding:8px 4px;}
+
+/* ── Pages ── */
+.page-view{display:none;}
+.page-view.active{display:block;}
+
+/* ══════════════════════════════════
+   PAGE 1: 支援メニュー一覧
+══════════════════════════════════ */
+/* Hero */
+.menu-hero{background:linear-gradient(130deg,var(--orange-dk) 0%,var(--orange) 55%,var(--orange-mid) 100%);color:#fff;padding:52px 40px 44px;position:relative;overflow:hidden;}
+.menu-hero::before{content:'';position:absolute;right:-60px;top:-60px;width:340px;height:340px;background:rgba(255,255,255,0.06);border-radius:50%;}
+.menu-hero-inner{max-width:820px;margin:0 auto;position:relative;z-index:1;}
+.menu-hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);border-radius:20px;font-size:11px;font-weight:700;letter-spacing:2px;padding:4px 14px;margin-bottom:14px;}
+.menu-hero h1{font-family:'Noto Serif JP',serif;font-size:26px;font-weight:700;line-height:1.45;margin-bottom:10px;}
+.menu-hero p{font-size:14px;opacity:.9;max-width:520px;line-height:1.9;}
+
+/* 一覧グリッド */
+.menu-grid-wrap{max-width:820px;margin:0 auto;padding:44px 20px 56px;}
+.menu-grid-title{font-size:14px;font-weight:700;color:var(--text-lt);letter-spacing:2px;margin-bottom:22px;text-align:center;}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.menu-card{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:var(--sh);border:1px solid var(--border);display:flex;flex-direction:column;transition:.2s;cursor:pointer;}
+.menu-card:hover{box-shadow:var(--sh-lg);transform:translateY(-3px);}
+.mc-top{padding:24px 24px 18px;display:flex;align-items:flex-start;gap:16px;}
+.mc-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff;flex-shrink:0;box-shadow:var(--sh);}
+.mc-head{}
+.mc-badge{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:1.2px;padding:3px 9px;border-radius:3px;color:#fff;margin-bottom:7px;}
+.mc-head h3{font-size:16px;font-weight:900;line-height:1.3;}
+.mc-head small{display:block;font-size:11.5px;color:var(--text-lt);margin-top:3px;line-height:1.5;}
+.mc-body{padding:0 24px 20px;font-size:13px;color:var(--text-mid);line-height:1.85;flex:1;}
+.mc-meta{display:flex;gap:0;border-top:1px solid var(--border);}
+.mc-meta-item{flex:1;padding:12px 14px;text-align:center;border-right:1px solid var(--border);}
+.mc-meta-item:last-child{border-right:none;}
+.mc-meta-item .ml{font-size:10px;color:var(--text-lt);margin-bottom:2px;}
+.mc-meta-item .mv{font-size:13px;font-weight:700;}
+.mc-footer{padding:14px 24px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);}
+.mc-link{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:4px;}
+.mc-link::after{content:'→';transition:.15s;}
+.menu-card:hover .mc-link::after{transform:translateX(4px);}
+
+/* 比較テーブル */
+.compare-wrap{max-width:820px;margin:0 auto;padding:0 20px 60px;}
+.compare-ttl{font-family:'Noto Serif JP',serif;font-size:18px;font-weight:700;text-align:center;margin-bottom:6px;}
+.compare-sub{text-align:center;font-size:13px;color:var(--text-lt);margin-bottom:22px;}
+.compare-tbl{width:100%;border-collapse:collapse;font-size:13px;background:var(--white);border-radius:12px;overflow:hidden;box-shadow:var(--sh);}
+.compare-tbl th{padding:11px 14px;text-align:center;color:#fff;font-size:12px;font-weight:700;}
+.compare-tbl th:nth-child(1){background:#666;}
+.compare-tbl th:nth-child(2){background:var(--orange);}
+.compare-tbl th:nth-child(3){background:var(--blue);}
+.compare-tbl th:nth-child(4){background:var(--green);}
+.compare-tbl th:nth-child(5){background:var(--navy);}
+.compare-tbl td{padding:11px 14px;border:1px solid #eee;text-align:center;vertical-align:middle;line-height:1.65;}
+.compare-tbl td:first-child{font-weight:700;text-align:left;background:#fafafa;color:var(--text-mid);}
+.compare-tbl tr:nth-child(even) td{background:#f9f9f9;}
+.compare-tbl tr:nth-child(even) td:first-child{background:#f5f5f5;}
+.ck{color:var(--green);font-weight:900;}
+.cx{color:#ccc;}
+
+/* CTA */
+.menu-cta{max-width:820px;margin:0 auto;padding:0 20px 60px;}
+.cta-card{background:linear-gradient(135deg,var(--orange-dk),var(--orange));border-radius:16px;padding:36px 40px;text-align:center;color:#fff;box-shadow:var(--sh-lg);}
+.cta-card h3{font-family:'Noto Serif JP',serif;font-size:20px;font-weight:700;margin-bottom:8px;}
+.cta-card p{font-size:14px;opacity:.9;margin-bottom:22px;}
+.cta-btn{display:inline-block;background:#fff;color:var(--orange);font-weight:900;font-size:15px;padding:14px 36px;border-radius:40px;box-shadow:0 4px 14px rgba(0,0,0,0.14);}
+
+/* ══════════════════════════════════
+   PAGE 2: A型＋B型（タブ切り替え）
+══════════════════════════════════ */
+.ab-hero{background:linear-gradient(130deg,var(--orange-dk),var(--orange) 60%,var(--orange-mid));color:#fff;padding:48px 40px 40px;position:relative;overflow:hidden;}
+.ab-hero::before{content:'';position:absolute;right:-40px;top:-40px;width:280px;height:280px;background:rgba(255,255,255,0.06);border-radius:50%;}
+.ab-hero-inner{max-width:820px;margin:0 auto;position:relative;z-index:1;}
+.ab-hero h1{font-family:'Noto Serif JP',serif;font-size:24px;font-weight:700;line-height:1.4;margin-bottom:8px;}
+.ab-hero p{font-size:13.5px;opacity:.9;max-width:500px;}
+
+/* タブナビ */
+.tab-nav{background:var(--white);border-bottom:2px solid var(--border);position:sticky;top:57px;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+.tab-nav-inner{max-width:820px;margin:0 auto;display:flex;}
+.tab-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 20px;font-size:14px;font-weight:700;color:var(--text-mid);border-bottom:3px solid transparent;cursor:pointer;transition:.18s;background:none;border-top:none;border-left:none;border-right:none;font-family:'Noto Sans JP',sans-serif;}
+.tab-btn .tb-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;}
+.tab-btn.active,.tab-btn:hover{color:var(--orange);}
+.tab-btn.active{border-bottom-color:var(--orange);background:var(--orange-lt);}
+.tab-btn[data-tab="b"].active,.tab-btn[data-tab="b"]:hover{color:var(--blue);}
+.tab-btn[data-tab="b"].active{border-bottom-color:var(--blue);background:var(--blue-lt);}
+
+/* タブコンテンツ */
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+.tab-body{max-width:820px;margin:0 auto;padding:40px 20px 60px;}
+
+/* セクション共通 */
+.sec-lead{font-size:14.5px;line-height:2;color:var(--text-mid);border-left:4px solid var(--orange);background:var(--orange-lt);padding:16px 20px;border-radius:0 8px 8px 0;margin-bottom:28px;}
+.sec-lead.blue{border-color:var(--blue);background:var(--blue-lt);}
+
+/* カードグリッド */
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;}
+.cg-card{background:var(--white);border-radius:12px;border-top:4px solid var(--orange);padding:18px 20px;box-shadow:var(--sh);}
+.cg-card.blue{border-top-color:var(--blue);}
+.cg-lbl{display:inline-block;color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.8px;padding:3px 9px;border-radius:20px;background:var(--orange);margin-bottom:9px;}
+.cg-lbl.blue{background:var(--blue);}
+.cg-card h4{font-size:14px;font-weight:700;margin-bottom:5px;}
+.cg-card p{font-size:13px;color:var(--text-mid);line-height:1.8;}
+
+/* 作業グリッド */
+.wg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px;}
+.wg-item{background:var(--white);border-radius:10px;text-align:center;box-shadow:var(--sh);overflow:hidden;}
+.wg-thumb{height:72px;display:flex;align-items:center;justify-content:center;font-size:26px;}
+.wg-item p{font-size:11.5px;font-weight:700;padding:7px 5px 9px;line-height:1.4;}
+
+/* 工賃ボックス */
+.wage-box{background:var(--white);border-radius:12px;padding:22px 28px;box-shadow:var(--sh);display:flex;align-items:center;gap:24px;margin-bottom:28px;flex-wrap:wrap;}
+.wage-item .wl{font-size:11px;color:var(--text-lt);margin-bottom:3px;}
+.wage-item .wv{font-size:24px;font-weight:900;color:var(--orange);}
+.wage-item .wv span{font-size:13px;color:var(--text-mid);margin-left:3px;}
+.wage-div{width:1px;height:48px;background:var(--border);}
+
+/* ステップ */
+.steps{display:flex;gap:0;margin-bottom:28px;overflow-x:auto;}
+.step{flex:1;min-width:110px;text-align:center;position:relative;}
+.step::after{content:'→';position:absolute;right:-8px;top:14px;font-size:14px;color:var(--text-lt);}
+.step:last-child::after{display:none;}
+.sn{width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 7px;}
+.sn.blue{background:var(--blue);}
+.step p{font-size:11.5px;color:var(--text-mid);line-height:1.5;padding:0 4px;}
+
+/* FAQ */
+.faq{margin-bottom:28px;}
+.faq-item{background:var(--white);border-radius:10px;margin-bottom:8px;box-shadow:0 2px 7px rgba(0,0,0,0.05);}
+.fq{display:flex;align-items:center;gap:12px;padding:15px 18px;font-size:13.5px;font-weight:700;}
+.qm{width:24px;height:24px;border-radius:50%;background:var(--blue-lt);color:var(--blue);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.fa{padding:0 18px 12px 54px;font-size:13px;color:var(--text-mid);line-height:1.9;}
+
+/* ══════════════════════════════════
+   PAGE 3: 就労定着支援（簡易）
+══════════════════════════════════ */
+.simple-hero{padding:44px 40px 36px;color:#fff;position:relative;overflow:hidden;}
+.simple-hero.green{background:linear-gradient(130deg,#1e6644,var(--green) 60%,#4caf80);}
+.simple-hero.navy {background:linear-gradient(130deg,#0f1a30,var(--navy)  60%,#2d4270);}
+.simple-hero::before{content:'';position:absolute;right:-40px;top:-40px;width:260px;height:260px;background:rgba(255,255,255,0.06);border-radius:50%;}
+.simple-hero-inner{max-width:820px;margin:0 auto;position:relative;z-index:1;}
+.simple-hero h1{font-family:'Noto Serif JP',serif;font-size:24px;font-weight:700;line-height:1.4;margin-bottom:8px;}
+.simple-hero p{font-size:13.5px;opacity:.9;max-width:500px;}
+
+.simple-body{max-width:820px;margin:0 auto;padding:40px 20px 60px;}
+.notice-alert{background:#fff8e1;border:1px solid #ffb300;border-radius:10px;padding:14px 18px;font-size:13px;color:#5a4000;line-height:1.9;margin-bottom:28px;}
+.notice-alert strong{color:#c67d00;}
+
+/* ─ 簡易表示カード ─ */
+.summary-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;}
+.sc{background:var(--white);border-radius:12px;padding:20px;box-shadow:var(--sh);text-align:center;}
+.sc-icon{font-size:30px;margin-bottom:10px;}
+.sc h4{font-size:14px;font-weight:700;margin-bottom:6px;}
+.sc p{font-size:12.5px;color:var(--text-mid);line-height:1.75;}
+.sc-hl{font-size:20px;font-weight:900;margin:4px 0;}
+
+/* タイムライン */
+.tl{padding-left:28px;position:relative;margin-bottom:28px;}
+.tl::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--navy),rgba(26,42,74,.12));}
+.tl-item{position:relative;margin-bottom:22px;}
+.tl-item::before{content:'';position:absolute;left:-22px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 0 0 2px var(--navy);}
+.tl-item.hl::before{background:var(--orange);box-shadow:0 0 0 2px var(--orange);}
+.tl-date{font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1px;margin-bottom:3px;}
+.tl-title{font-size:14.5px;font-weight:700;margin-bottom:3px;}
+.tl-desc{font-size:13px;color:var(--text-mid);line-height:1.8;}
+
+/* CTAミニ */
+.mini-cta{background:var(--white);border-radius:14px;padding:30px 36px;text-align:center;box-shadow:var(--sh-lg);border-top:4px solid var(--orange);}
+.mini-cta.green{border-top-color:var(--green);}
+.mini-cta.navy {border-top-color:var(--navy);}
+.mini-cta h3{font-family:'Noto Serif JP',serif;font-size:18px;font-weight:700;margin-bottom:8px;}
+.mini-cta p{font-size:13.5px;color:var(--text-mid);margin-bottom:20px;}
+.mini-cta-btn{display:inline-block;font-weight:900;font-size:14px;padding:12px 32px;border-radius:40px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.13);}
+.mini-cta-btn.orange{background:var(--orange);}
+.mini-cta-btn.green {background:var(--green);}
+.mini-cta-btn.navy  {background:var(--navy);}
+
+/* ── Footer ── */
+.site-footer{background:var(--navy);color:rgba(255,255,255,.65);text-align:center;padding:22px;font-size:11.5px;}
+
+@media(max-width:680px){
+  .menu-grid{grid-template-columns:1fr;}
+  .cg,.summary-cards{grid-template-columns:1fr 1fr;}
+  .wg{grid-template-columns:repeat(3,1fr);}
+  .site-header .header-nav{display:none;}
+  .header-tel{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="mock-banner">▌ 改修イメージ モックアップ v2 ▌ ステップアップコープとくしま ▌ページ構成再構成版 ▌</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-logo">
+    <div class="logo-badge">S</div>
+    <div class="logo-text">ステップアップコープとくしま<small>とくしま生協グループ</small></div>
+  </div>
+  <nav class="header-nav">
+    <a href="#">トップ</a>
+    <a href="#">お知らせ</a>
+    <a href="#">ハートフルコープ</a>
+    <a href="#" class="current">ステップアップコープ</a>
+    <a href="#">採用情報</a>
+  </nav>
+  <div class="header-tel">📞 088-672-1290</div>
+</header>
+
+<!-- ページ切り替えスイッチャー -->
+<div class="view-switcher">
+  <span class="view-label">▼ 表示するページを選択（モックアップ操作）：</span>
+  <button class="view-btn active" onclick="switchPage('menu')">① 支援メニュー一覧</button>
+  <button class="view-btn" onclick="switchPage('ab')">② A型 ＋ B型（タブ）</button>
+  <button class="view-btn" onclick="switchPage('teichaku')">③ 就労定着支援</button>
+  <button class="view-btn" onclick="switchPage('sentaku')">④ 就労選択支援</button>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 1: 支援メニュー一覧
+══════════════════════════════════ -->
+<div id="page-menu" class="page-view active">
+  <section class="menu-hero">
+    <div class="menu-hero-inner">
+      <div class="menu-hero-eyebrow">🤝 EMPLOYMENT SUPPORT SERVICES</div>
+      <h1>4つの就労支援サービス</h1>
+      <p>ステップアップコープとくしまでは、障がいのある方の「働きたい」という気持ちに応えるため、状況・目標に合わせた4つの支援サービスを提供しています。</p>
+    </div>
+  </section>
+
+  <div class="menu-grid-wrap">
+    <p class="menu-grid-title">SUPPORT MENU — あなたに合ったサービスを選んでください</p>
+    <div class="menu-grid">
+
+      <!-- A型カード -->
+      <div class="menu-card">
+        <div class="mc-top">
+          <div class="mc-icon" style="background:var(--orange);">A</div>
+          <div class="mc-head">
+            <span class="mc-badge" style="background:var(--orange);">EMPLOYMENT TYPE A</span>
+            <h3>就労継続支援A型</h3>
+            <small>雇用契約あり・最低賃金保障</small>
+          </div>
+        </div>
+        <div class="mc-body">企業での就労が困難でも、雇用契約を結んで働けます。最低賃金が保障され、就業規則のある環境で一般就労を目指します。</div>
+        <div class="mc-meta">
+          <div class="mc-meta-item">
+            <div class="ml">雇用契約</div>
+            <div class="mv" style="color:var(--green);">✓ あり</div>
+          </div>
+          <div class="mc-meta-item">
+            <div class="ml">平均月額工賃</div>
+            <div class="mv" style="color:var(--orange);">¥129,759</div>
+          </div>
+          <div class="mc-meta-item">
+            <div class="ml">定員</div>
+            <div class="mv">10名</div>
+          </div>
+        </div>
+        <div class="mc-footer">
+          <span style="font-size:12px;color:var(--text-lt);">詳しく見る</span>
+          <span class="mc-link" style="color:var(--orange);">A型・B型ページへ</span>
+        </div>
+      </div>
+
+      <!-- B型カード -->
+      <div class="menu-card">
+        <div class="mc-top">
+          <div class="mc-icon" style="background:var(--blue);">B</div>
+          <div class="mc-head">
+            <span class="mc-badge" style="background:var(--blue);">EMPLOYMENT TYPE B</span>
+            <h3>就労継続支援B型</h3>
+            <small>雇用契約なし・自分のペースで</small>
+          </div>
+        </div>
+        <div class="mc-body">週2〜3日から始められます。自分のペースで働きながら就労能力の向上を目指せます。工賃は時給700円。</div>
+        <div class="mc-meta">
+          <div class="mc-meta-item">
+            <div class="ml">雇用契約</div>
+            <div class="mv" style="color:var(--text-lt);">✗ なし</div>
+          </div>
+          <div class="mc-meta-item">
+            <div class="ml">工賃</div>
+            <div class="mv" style="color:var(--blue);">700円/時</div>
+          </div>
+          <div class="mc-meta-item">
+            <div class="ml">勤務日数</div>
+            <div class="mv">週2〜3日〜</div>
+          </div>
+        </div>
+        <div class="mc-footer">
+          <span style="font-size:12px;color:var(--text-lt);">詳しく見る</span>
+          <span class="mc-link" style="color:var(--blue);">A型・B型ページへ</span>
+        </div>
+      </div>
+
+      <!-- 定着支援カード -->
+      <div class="menu-card">
+        <div class="mc-top">
+          <div class="mc-icon" style="background:var(--green);">定</div>
+          <div class="mc-head">
+            <span class="mc-badge" style="background:var(--green);">JOB RETENTION SUPPORT</span>
+            <h3>就労定着支援</h3>
+            <small>一般就労後の定着をサポート</small>
+          </div>
+        </div>
+        <div class="mc-body">一般就労された方が安定して働き続けられるよう、職場・医療機関と連携しながら最長3年間サポートします。</div>
+        <div class="mc-meta">
+          <div class="mc-meta-item">
+            <div class="ml">対象</div>
+            <div class="mv" style="font-size:12px;">一般就労後の方</div>
+          </div>
+          <div class="mc-meta-item">
+            <div class="ml">支援期間</div>
+            <div class="mv" style="color:var(--green);">最長3年</div>
+          </div>
+          <div class="mc-meta-item">
+            <div class="ml">利用料</div>
+            <div class="mv">無料〜</div>
+          </div>
+        </div>
+        <div class="mc-footer">
+          <span style="font-size:12px;color:var(--text-lt);">詳しく見る</span>
+          <span class="mc-link" style="color:var(--green);">定着支援ページへ</span>
+        </div>
+      </div>
+
+      <!-- 選択支援カード -->
+      <div class="menu-card" style="border:2px solid var(--navy);">
+        <div class="mc-top">
+          <div class="mc-icon" style="background:var(--navy);">選</div>
+          <div class="mc-head">
+            <span class="mc-badge" style="background:var(--navy);">EMPLOYMENT SELECTION</span>
+            <h3>就労選択支援</h3>
+            <small>自分に合ったサービスを選ぶ入口</small>
+          </div>
+        </div>
+        <div class="mc-body">どのサービスが自分に合うかを短期間のアセスメントで整理します。<strong style="color:var(--orange);">※2025年10月よりB型、2027年4月よりA型の新規利用に原則必須</strong>になりました。</div>
+        <div class="mc-meta">
+          <div class="mc-meta-item">
+            <div class="ml">対象</div>
+            <div class="mv" style="font-size:11.5px;">就労検討中の方</div>
+          </div>
+          <div class="mc-meta-item">
+            <div class="ml">期間</div>
+            <div class="mv" style="color:var(--navy);">原則1か月</div>
+          </div>
+          <div class="mc-meta-item">
+            <div class="ml">2027年4月〜</div>
+            <div class="mv" style="font-size:11px;color:var(--orange);">A型も必須化</div>
+          </div>
+        </div>
+        <div class="mc-footer">
+          <span style="font-size:12px;color:var(--text-lt);">詳しく見る</span>
+          <span class="mc-link" style="color:var(--navy);">選択支援ページへ</span>
+        </div>
+      </div>
+
+    </div><!-- /menu-grid -->
+  </div>
+
+  <!-- 比較テーブル -->
+  <div class="compare-wrap">
+    <h2 class="compare-ttl">サービス比較表</h2>
+    <p class="compare-sub">各サービスの特徴を一覧で確認できます</p>
+    <table class="compare-tbl">
+      <thead>
+        <tr>
+          <th></th>
+          <th>A型</th>
+          <th>B型</th>
+          <th>定着支援</th>
+          <th>選択支援</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>雇用契約</td><td><span class="ck">✓ あり</span></td><td><span class="cx">✗ なし</span></td><td>（就労後）</td><td>（評価のみ）</td></tr>
+        <tr><td>最低賃金保障</td><td><span class="ck">✓</span></td><td><span class="cx">✗ 工賃制</span></td><td>－</td><td>－</td></tr>
+        <tr><td>利用期間</td><td>原則なし</td><td>原則なし</td><td>最長3年</td><td>原則1か月</td></tr>
+        <tr><td>2027年4月〜必須</td><td><span class="ck">★ 選択支援</span></td><td><span class="ck">✓ 済み</span></td><td>－</td><td>（実施側）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CTA -->
+  <div class="menu-cta">
+    <div class="cta-card">
+      <h3>まずはお気軽にご相談・見学ください</h3>
+      <p>どのサービスが合うか迷ったときも、スタッフが丁寧にご案内します。</p>
+      <a href="tel:0886721290" class="cta-btn">📞 088-672-1290 へ電話する</a>
+    </div>
+  </div>
+</div><!-- /page-menu -->
+
+
+<!-- ══════════════════════════════════
+     PAGE 2: A型 + B型（タブ切り替え）
+══════════════════════════════════ -->
+<div id="page-ab" class="page-view">
+  <section class="ab-hero">
+    <div class="ab-hero-inner">
+      <div style="display:inline-block;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);border-radius:20px;font-size:11px;font-weight:700;letter-spacing:2px;padding:4px 14px;margin-bottom:12px;">EMPLOYMENT SUPPORT</div>
+      <h1>就労継続支援<br>A型 ・ B型事業所</h1>
+      <p>雇用契約を結んで働くA型、自分のペースで始めるB型。あなたに合った形を選んでください。</p>
+    </div>
+  </section>
+
+  <!-- タブナビ -->
+  <nav class="tab-nav">
+    <div class="tab-nav-inner">
+      <button class="tab-btn active" data-tab="a" onclick="switchTab(this,'a')">
+        <span class="tb-icon" style="background:var(--orange);">A</span>
+        就労継続支援A型
+      </button>
+      <button class="tab-btn" data-tab="b" onclick="switchTab(this,'b')">
+        <span class="tb-icon" style="background:var(--blue);">B</span>
+        就労継続支援B型
+      </button>
+    </div>
+  </nav>
+
+  <!-- A型タブ -->
+  <div id="tab-a" class="tab-content active">
+    <div class="tab-body">
+      <p class="sec-lead">ステップアップコープとくしまは、就労継続支援A型事業所として<strong>徳島県内で初めて一般企業によるA型事業所</strong>をとくしま生協100%出資で2013年に開所。企業での就労が困難な障がいのある方と雇用契約を結び、一般就労を目指します。</p>
+
+      <div class="cg">
+        <div class="cg-card">
+          <span class="cg-lbl">対象となる方</span>
+          <h4>雇用契約を結んで働ける方</h4>
+          <p>障がい者手帳をお持ちの方など。一般就労が困難でも雇用契約が結べる方。</p>
+        </div>
+        <div class="cg-card">
+          <span class="cg-lbl">賃　金</span>
+          <h4>最低賃金が保障されます</h4>
+          <p>雇用型のため最低賃金が適用。就業規則も定められた環境で働けます。</p>
+        </div>
+        <div class="cg-card">
+          <span class="cg-lbl">実　績</span>
+          <h4>16名が一般就労へ</h4>
+          <p>開所以来16名の利用者が一般就労へ。個別サポートで一般就労を目指します。</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:14.5px;font-weight:700;margin-bottom:12px;">主な作業内容</h3>
+      <div class="wg">
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--orange-lt);">🚿</div><p>コンテナ・蓄冷材の洗浄</p></div>
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--orange-lt);">🧹</div><p>施設の日常清掃</p></div>
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--orange-lt);">📦</div><p>配送トラック片付け</p></div>
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--orange-lt);">🛍️</div><p>商品袋のくくり作業</p></div>
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--orange-lt);">📋</div><p>注文書の読み込み</p></div>
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--orange-lt);">📄</div><p>チラシ丁合作業</p></div>
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--orange-lt);">🔧</div><p>その他委託作業</p></div>
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--orange-lt);">➕</div><p>付帯する関連業務</p></div>
+      </div>
+
+      <div class="wage-box">
+        <div class="wage-item"><div class="wl">平均月額工賃（2024年度）</div><div class="wv">129,759<span>円／月</span></div></div>
+        <div class="wage-div"></div>
+        <div class="wage-item"><div class="wl">平均時間額</div><div class="wv">946<span>円／時間</span></div></div>
+        <div class="wage-div"></div>
+        <div class="wage-item"><div class="wl">利用定員</div><div class="wv">10<span>名</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B型タブ -->
+  <div id="tab-b" class="tab-content">
+    <div class="tab-body">
+      <p class="sec-lead blue">「A型のように長時間働く自信はないけれど、働きたい」そんな方のための事業所です。<strong>週2〜3日から</strong>自分のペースで始められ、工賃として<strong>時給700円</strong>が支払われます。B型での訓練を通じてA型・一般就労を目指せます。</p>
+
+      <div class="cg">
+        <div class="cg-card blue">
+          <span class="cg-lbl blue">対象となる方</span>
+          <h4>自分のペースで働きたい方</h4>
+          <p>障がい・難病のある18歳以上の方。体力や年齢の理由で雇用契約が難しい方。</p>
+        </div>
+        <div class="cg-card blue">
+          <span class="cg-lbl blue">工　賃</span>
+          <h4>時給700円が支払われます</h4>
+          <p>全国平均（222円/時）を大きく上回る工賃水準。週2〜3日から無理なく通えます。</p>
+        </div>
+        <div class="cg-card blue">
+          <span class="cg-lbl blue">利用料</span>
+          <h4>前年収入により0円〜</h4>
+          <p>前年度世帯収入により0円・9,300円・37,200円のいずれかに区分されます。</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:14.5px;font-weight:700;margin-bottom:12px;">主な作業内容</h3>
+      <div class="wg">
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--blue-lt);">📄</div><p>シュレッダー作業</p></div>
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--blue-lt);">✂️</div><p>蓄冷材の裁断・分別</p></div>
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--blue-lt);">♻️</div><p>ペットボトルはがし</p></div>
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--blue-lt);">🧹</div><p>物流センター清掃</p></div>
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--blue-lt);">🚿</div><p>コンテナ等洗浄</p></div>
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--blue-lt);">🚛</div><p>洗浄運搬補助</p></div>
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--blue-lt);">🔨</div><p>紙管破砕作業</p></div>
+        <div class="wg-item"><div class="wg-thumb" style="background:var(--blue-lt);">➕</div><p>その他 軽作業</p></div>
+      </div>
+
+      <h3 style="font-size:14.5px;font-weight:700;margin-bottom:12px;">ご利用の流れ</h3>
+      <div class="steps">
+        <div class="step"><div class="sn blue">①</div><p>お電話で<br>見学予約</p></div>
+        <div class="step"><div class="sn blue">②</div><p>施設見学<br>（要予約）</p></div>
+        <div class="step"><div class="sn blue">③</div><p>市区町村へ<br>受給者証申請</p></div>
+        <div class="step"><div class="sn blue">④</div><p>利用契約</p></div>
+        <div class="step"><div class="sn blue">⑤</div><p>通所開始 🎉</p></div>
+      </div>
+
+      <h3 style="font-size:14.5px;font-weight:700;margin:20px 0 12px;">よくある質問</h3>
+      <div class="faq">
+        <div class="faq-item">
+          <div class="fq"><span class="qm">Q</span>週に何日の勤務が必要ですか？</div>
+          <div class="fa">週2〜3日から働くことが可能です。ご自身の体調に合わせて調整できます。</div>
+        </div>
+        <div class="faq-item">
+          <div class="fq"><span class="qm">Q</span>障害者手帳は必要ですか？</div>
+          <div class="fa">障害者手帳は必須ではありません。ただし障害福祉サービス受給者証は必要です。</div>
+        </div>
+        <div class="faq-item">
+          <div class="fq"><span class="qm">Q</span>送迎はありますか？</div>
+          <div class="fa">基本的に送迎には対応しておりません。自家用車や公共交通機関でお越しください。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-ab -->
+
+
+<!-- ══════════════════════════════════
+     PAGE 3: 就労定着支援（簡易）
+══════════════════════════════════ -->
+<div id="page-teichaku" class="page-view">
+  <section class="simple-hero green">
+    <div class="simple-hero-inner">
+      <div style="display:inline-block;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);border-radius:20px;font-size:11px;font-weight:700;letter-spacing:2px;padding:4px 14px;margin-bottom:12px;">JOB RETENTION SUPPORT</div>
+      <h1>就労定着支援</h1>
+      <p>一般就労後も安心して働き続けるためのサポートです。職場・生活の両面から最長3年間支援します。</p>
+    </div>
+  </section>
+
+  <div class="simple-body">
+    <div class="summary-cards">
+      <div class="sc">
+        <div class="sc-icon">🤝</div>
+        <h4>対象となる方</h4>
+        <div class="sc-hl" style="color:var(--green);font-size:14px;">一般就労後の方</div>
+        <p>就労移行支援等を利用して一般就労された方が対象です。</p>
+      </div>
+      <div class="sc">
+        <div class="sc-icon">📅</div>
+        <h4>支援期間</h4>
+        <div class="sc-hl" style="color:var(--green);">最長3年間</div>
+        <p>就職日から最長3年間、継続的にサポートします。</p>
+      </div>
+      <div class="sc">
+        <div class="sc-icon">💬</div>
+        <h4>支援内容</h4>
+        <div class="sc-hl" style="color:var(--green);font-size:14px;">職場・生活を両面支援</div>
+        <p>定期面談・職場への働きかけ・医療機関との連携など。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:14.5px;font-weight:700;margin-bottom:14px;">利用の流れ（概要）</h3>
+    <div class="steps">
+      <div class="step"><div class="sn" style="background:var(--green);">①</div><p>一般就労・就職</p></div>
+      <div class="step"><div class="sn" style="background:var(--green);">②</div><p>受給者証の取得</p></div>
+      <div class="step"><div class="sn" style="background:var(--green);">③</div><p>定着支援開始</p></div>
+      <div class="step"><div class="sn" style="background:var(--green);">④</div><p>継続支援<br>（最長3年）</p></div>
+    </div>
+
+    <div class="mini-cta green" style="margin-top:36px;">
+      <h3>詳しくはお電話でご相談ください</h3>
+      <p>利用条件・手続きなどご不明な点はスタッフが丁寧にご案内します。</p>
+      <a href="tel:0886721290" class="mini-cta-btn green">📞 088-672-1290</a>
+    </div>
+  </div>
+</div><!-- /page-teichaku -->
+
+
+<!-- ══════════════════════════════════
+     PAGE 4: 就労選択支援（簡易）
+══════════════════════════════════ -->
+<div id="page-sentaku" class="page-view">
+  <section class="simple-hero navy">
+    <div class="simple-hero-inner">
+      <div style="display:inline-block;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);border-radius:20px;font-size:11px;font-weight:700;letter-spacing:2px;padding:4px 14px;margin-bottom:12px;">EMPLOYMENT SELECTION SUPPORT</div>
+      <h1>就労選択支援</h1>
+      <p>自分に合った就労サービスを選ぶための、短期間のアセスメント支援です。</p>
+    </div>
+  </section>
+
+  <div class="simple-body">
+    <div class="notice-alert">
+      <strong>⚡ 制度改正のお知らせ</strong><br>
+      令和7年（2025年）10月よりB型の新規利用に、<strong>令和9年（2027年）4月よりA型の新規利用にも</strong>、原則として就労選択支援の先行利用が必要になります。お早めにご相談ください。
+    </div>
+
+    <div class="summary-cards">
+      <div class="sc">
+        <div class="sc-icon">🎯</div>
+        <h4>目的</h4>
+        <div class="sc-hl" style="color:var(--navy);font-size:14px;">最適なサービス選択</div>
+        <p>希望・能力・生活環境に合った働き方を一緒に整理します。</p>
+      </div>
+      <div class="sc">
+        <div class="sc-icon">📋</div>
+        <h4>支援期間</h4>
+        <div class="sc-hl" style="color:var(--navy);">原則1か月</div>
+        <p>作業体験・面談・検査を通じてアセスメントを実施します。</p>
+      </div>
+      <div class="sc">
+        <div class="sc-icon">👥</div>
+        <h4>対象となる方</h4>
+        <div class="sc-hl" style="color:var(--navy);font-size:13px;">就労を検討中の方</div>
+        <p>A型・B型・就労移行支援の利用を新たに希望する方。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:14.5px;font-weight:700;margin-bottom:16px;">施行スケジュール</h3>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-date">2025年10月（令和7年10月）— 施行済み</div>
+        <div class="tl-title">就労継続支援B型 ― 新規利用者への先行利用が原則必須化</div>
+        <div class="tl-desc">B型を新たに利用する方は、原則として就労選択支援のアセスメントを先に受けることが必要です。</div>
+      </div>
+      <div class="tl-item hl">
+        <div class="tl-date">2027年4月（令和9年4月）— 予定 ★</div>
+        <div class="tl-title">就労継続支援A型 ― 新規利用者への先行利用が原則必須化</div>
+        <div class="tl-desc">A型を新たに利用する方も就労選択支援が原則必要になる予定です。既存利用者は対象外です。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">例外（除外規定）</div>
+        <div class="tl-title">一部の方は就労選択支援を経ずに利用できます</div>
+        <div class="tl-desc">50歳以上の方・障害基礎年金1級受給者・長年の就労経験があり体力低下で一般就労が困難になった方 等。</div>
+      </div>
+    </div>
+
+    <div class="mini-cta navy" style="margin-top:8px;">
+      <h3>就労選択支援についてお気軽にご相談ください</h3>
+      <p>どのサービスが合うか一緒に考えます。まずはお電話でご連絡ください。</p>
+      <a href="tel:0886721290" class="mini-cta-btn navy">📞 088-672-1290</a>
+    </div>
+  </div>
+</div><!-- /page-sentaku -->
+
+<footer class="site-footer">© Stepup Coop Tokushima ｜ このページは改修イメージのモックアップ v2 です</footer>
+
+<script>
+function switchPage(name) {
+  document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function switchTab(btn, name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+</script>
+</body>
+</html>
